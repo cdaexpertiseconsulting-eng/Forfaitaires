@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche Activités Forfaitaires - Tunisie</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: #1980A0;
+            --color-primary-hover: #156d87;
+            --color-primary-active: #125a6e;
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-card-border: rgba(119, 124, 124, 0.2);
+            }
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-32) var(--space-16);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            margin-bottom: var(--space-8);
+        }
+
+        .header p {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+        }
+
+        .search-section {
+            margin-bottom: var(--space-32);
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto var(--space-24);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--space-16);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-secondary);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-16) var(--space-16) var(--space-16) 48px;
+            font-size: var(--font-size-lg);
+            font-family: var(--font-family-base);
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            transition: border-color var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(25, 128, 160, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .stats {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16) var(--space-24);
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: var(--space-4);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .results-section {
+            margin-top: var(--space-32);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-16);
+        }
+
+        .activity-card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .activity-number {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
+
+        .activity-name {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text);
+            margin-bottom: var(--space-12);
+            line-height: 1.4;
+        }
+
+        .activity-category {
+            display: inline-block;
+            padding: var(--space-4) var(--space-12);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .category-industrielles {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .category-commerce {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .category-services {
+            background-color: rgba(168, 85, 247, 0.1);
+            color: #9333ea;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .category-industrielles {
+                background-color: rgba(59, 130, 246, 0.15);
+                color: #93c5fd;
+            }
+
+            .category-commerce {
+                background-color: rgba(34, 197, 94, 0.15);
+                color: #86efac;
+            }
+
+            .category-services {
+                background-color: rgba(168, 85, 247, 0.15);
+                color: #d8b4fe;
+            }
+        }
+
+        .highlight {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 1px 2px;
+            border-radius: 2px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .highlight {
+                background-color: rgba(250, 204, 21, 0.3);
+                color: #fef08a;
+            }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .no-results-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+            opacity: 0.5;
+        }
+
+        .no-results-text {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-medium);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-20) var(--space-12);
+            }
+
+            .header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .stat-card {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Activités Forfaitaires Exclues</h1>
+            <p>Recherchez parmi les activités exclues du régime forfaitaire en Tunisie</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Recherchez une activité..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCount">74</span>
+                    <span class="stat-label">Total des activités</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="resultCount">74</span>
+                    <span class="stat-label">Résultats trouvés</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-grid" id="resultsGrid"></div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <div class="no-results-text">Aucun résultat trouvé</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Activities data - Complete list of 74 activities
+        const activities = [
+            // Activités industrielles (20)
+            { num: 1, name: "Fabrication de savon et détergents", category: "Industrielles" },
+            { num: 2, name: "Industrie de parfumerie et produits cosmétiques", category: "Industrielles" },
+            { num: 3, name: "Industrie aluminium", category: "Industrielles" },
+            { num: 4, name: "Fabrication des matelas et mousse", category: "Industrielles" },
+            { num: 5, name: "Fabrication des tuiles et briques", category: "Industrielles" },
+            { num: 6, name: "Fabrication des articles de papeterie", category: "Industrielles" },
+            { num: 7, name: "Fabrication de peinture vernis et produits connexes", category: "Industrielles" },
+            { num: 8, name: "Industrie de l'habillement", category: "Industrielles" },
+            { num: 9, name: "Industrie maroquinerie et cuir", category: "Industrielles" },
+            { num: 10, name: "Industrie de pâtisserie", category: "Industrielles" },
+            { num: 11, name: "Fabrication des prothèses dentaires", category: "Industrielles" },
+            { num: 12, name: "Fabrication des aliments pour animaux", category: "Industrielles" },
+            { num: 13, name: "Fabrication du béton prêt à l'emploi", category: "Industrielles" },
+            { num: 14, name: "Découpage du marbre", category: "Industrielles" },
+            { num: 15, name: "Fabrication de produits de quincaillerie", category: "Industrielles" },
+            { num: 16, name: "Industrie et transformation des matières plastiques", category: "Industrielles" },
+            { num: 17, name: "Fabrication de pâte papier papier et carton", category: "Industrielles" },
+            { num: 18, name: "Conditionnement des légumes et fruits", category: "Industrielles" },
+            { num: 19, name: "Huileries et mise en bouteille de l'huile d'olive", category: "Industrielles" },
+            { num: 20, name: "Menuiserie aluminium", category: "Industrielles" },
+            
+            // Activités de commerce (42)
+            { num: 21, name: "Commerce d'habillement et prêt à porter", category: "Commerce" },
+            { num: 22, name: "Commerce de produits textiles", category: "Commerce" },
+            { num: 23, name: "Vente de produits de parfumerie et de cosmétique", category: "Commerce" },
+            { num: 24, name: "Vente des articles sanitaires", category: "Commerce" },
+            { num: 25, name: "Commerce de meubles et ameublement", category: "Commerce" },
+            { num: 26, name: "Commerce de bois et dérivés", category: "Commerce" },
+            { num: 27, name: "Commerce de lustreries", category: "Commerce" },
+            { num: 28, name: "Commerce de matériel médical et scientifique", category: "Commerce" },
+            { num: 29, name: "Vente de produits parapharmaceutiques", category: "Commerce" },
+            { num: 30, name: "Commerce des articles en or", category: "Commerce" },
+            { num: 31, name: "Commerce de matériel bureautique et accessoire", category: "Commerce" },
+            { num: 32, name: "Commerce de matériel informatique et accessoire", category: "Commerce" },
+            { num: 33, name: "Commerce de téléphones et accessoires", category: "Commerce" },
+            { num: 34, name: "Vente des pièces électroniques", category: "Commerce" },
+            { num: 35, name: "Commerce des appareils électroménager", category: "Commerce" },
+            { num: 36, name: "Vente du matériel et équipement électrique", category: "Commerce" },
+            { num: 37, name: "Vente des équipements d'hôtels restaurants et cafés", category: "Commerce" },
+            { num: 38, name: "Vente des équipements de chauffage et de climatisation", category: "Commerce" },
+            { num: 39, name: "Vente des équipements de sécurité et anti-incendie", category: "Commerce" },
+            { num: 40, name: "Commerce de produits de quincaillerie", category: "Commerce" },
+            { num: 41, name: "Vente de matériaux de construction", category: "Commerce" },
+            { num: 42, name: "Vente des pneumatiques", category: "Commerce" },
+            { num: 43, name: "Vente des accessoires autos", category: "Commerce" },
+            { num: 44, name: "Vente des vitres autos", category: "Commerce" },
+            { num: 45, name: "Vente de la peinture autos", category: "Commerce" },
+            { num: 46, name: "Vente des équipements industriels et accessoires", category: "Commerce" },
+            { num: 47, name: "Vente des pièces de rechange et autres équipements et matériels", category: "Commerce" },
+            { num: 48, name: "Vente des pompes électriques et accessoires", category: "Commerce" },
+            { num: 49, name: "Vente de cycles et de motocycles", category: "Commerce" },
+            { num: 50, name: "Commerce des pièces de rechange autos et agricoles", category: "Commerce" },
+            { num: 51, name: "Vente de matériel d'irrigation et accessoires", category: "Commerce" },
+            { num: 52, name: "Vente de matériel et produits nécessaires à l'agriculture", category: "Commerce" },
+            { num: 53, name: "Commerce des équipements agricoles et de travaux", category: "Commerce" },
+            { num: 54, name: "Vente du marbre", category: "Commerce" },
+            { num: 55, name: "Vente des produits de carrières", category: "Commerce" },
+            { num: 56, name: "Commerce des véhicules de transport d'occasion", category: "Commerce" },
+            { num: 57, name: "Commerce des matelas et mousse", category: "Commerce" },
+            { num: 58, name: "Vente des fruits secs", category: "Commerce" },
+            { num: 59, name: "Vente de ferraille et de pièces d'occasion", category: "Commerce" },
+            { num: 60, name: "Vente de viandes rouges et dérivés", category: "Commerce" },
+            { num: 61, name: "Vente de pâtisserie et de glace", category: "Commerce" },
+            { num: 62, name: "Supérettes", category: "Commerce" },
+            
+            // Activités de services (32)
+            { num: 63, name: "Location des robes de mariées", category: "Services" },
+            { num: 64, name: "Exploitation des salles de fête", category: "Services" },
+            { num: 65, name: "Impresario", category: "Services" },
+            { num: 66, name: "Exploitation des salons d'esthétique", category: "Services" },
+            { num: 67, name: "Exploitation des salons de thé", category: "Services" },
+            { num: 68, name: "Exploitation des laboratoires photo", category: "Services" },
+            { num: 69, name: "Opticien", category: "Services" },
+            { num: 70, name: "Imprimerie", category: "Services" },
+            { num: 71, name: "Torréfaction de café", category: "Services" },
+            { num: 72, name: "Activité thermale et thalassothérapie", category: "Services" },
+            { num: 73, name: "Exploitation des hôtels non classés touristiques", category: "Services" },
+            { num: 74, name: "Organisation des séminaires", category: "Services" },
+            { num: 75, name: "Agents de joueurs", category: "Services" },
+            { num: 76, name: "Reproduction des enregistrements informatiques", category: "Services" },
+            { num: 77, name: "Location de voitures", category: "Services" },
+            { num: 78, name: "Exploitation des entreposages frigorifiques", category: "Services" },
+            { num: 79, name: "Transport manutention et entreposage", category: "Services" },
+            { num: 80, name: "Location de matériel et engins de travaux", category: "Services" },
+            { num: 81, name: "Entreprises de bâtiment", category: "Services" },
+            { num: 82, name: "Travaux publics", category: "Services" },
+            { num: 83, name: "Constructions métalliques", category: "Services" },
+            { num: 84, name: "Bureaux de change", category: "Services" },
+            { num: 85, name: "Location immobilière meublée", category: "Services" },
+            { num: 86, name: "Electricité automobiles", category: "Services" },
+            { num: 87, name: "Transport de fonds", category: "Services" },
+            { num: 88, name: "Kiosques et revente de carburant", category: "Services" },
+            { num: 89, name: "Pensions de famille", category: "Services" },
+            { num: 90, name: "Chambres d'hôtes", category: "Services" },
+            { num: 91, name: "Agences de publicité", category: "Services" },
+            { num: 92, name: "Organisation des salons et des foires", category: "Services" },
+            { num: 93, name: "Cafés de toute catégorie y compris les buvettes", category: "Services" },
+            { num: 94, name: "Mécanique générale", category: "Services" },
+            { num: 95, name: "Tôlerie et peinture automobiles", category: "Services" }
+        ];
+
+        // Sort activities by number
+        activities.sort((a, b) => a.num - b.num);
+
+        const searchInput = document.getElementById('searchInput');
+        const resultsGrid = document.getElementById('resultsGrid');
+        const noResults = document.getElementById('noResults');
+        const totalCount = document.getElementById('totalCount');
+        const resultCount = document.getElementById('resultCount');
+
+        // Set total count
+        totalCount.textContent = activities.length;
+
+        // Function to escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Function to highlight search term
+        function highlightText(text, searchTerm) {
+            if (!searchTerm) return escapeHtml(text);
+            
+            const escapedText = escapeHtml(text);
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return escapedText.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        // Function to get category class
+        function getCategoryClass(category) {
+            const categoryMap = {
+                'Industrielles': 'category-industrielles',
+                'Commerce': 'category-commerce',
+                'Services': 'category-services'
+            };
+            return categoryMap[category] || '';
+        }
+
+        // Function to render activities
+        function renderActivities(filteredActivities) {
+            const searchTerm = searchInput.value.trim();
+            
+            if (filteredActivities.length === 0) {
+                resultsGrid.style.display = 'none';
+                noResults.style.display = 'block';
+                resultCount.textContent = '0';
+                return;
+            }
+
+            resultsGrid.style.display = 'grid';
+            noResults.style.display = 'none';
+            resultCount.textContent = filteredActivities.length;
+
+            resultsGrid.innerHTML = filteredActivities.map(activity => `
+                <div class="activity-card">
+                    <div class="activity-number">Activité n°${activity.num}</div>
+                    <div class="activity-name">${highlightText(activity.name, searchTerm)}</div>
+                    <span class="activity-category ${getCategoryClass(activity.category)}">${activity.category}</span>
+                </div>
+            `).join('');
+        }
+
+        // Function to filter activities
+        function filterActivities() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            if (!searchTerm) {
+                renderActivities(activities);
+                return;
+            }
+
+            const filtered = activities.filter(activity => {
+                const nameMatch = activity.name.toLowerCase().includes(searchTerm);
+                const numberMatch = activity.num.toString().includes(searchTerm);
+                return nameMatch || numberMatch;
+            });
+
+            renderActivities(filtered);
+        }
+
+        // Event listener for search input
+        searchInput.addEventListener('input', filterActivities);
+
+        // Initial render
+        renderActivities(activities);
+    </script>
+</body>
+</html>
